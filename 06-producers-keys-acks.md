@@ -107,7 +107,7 @@ If one key gets most of the traffic, its partition (and its broker) does most of
      P1: [order-1 paid][order-1 paid]   ◄── duplicate ❌
 ```
 
-**Fix: the idempotent producer** (on by default since Kafka 3.0, `enable.idempotence=true`).
+**Fix: the idempotent producer**, `enable.idempotence=true`. ⚠️ Default differs by client: **on** in the Java client since Kafka 3.0, but **off** in Python's `confluent-kafka` (librdkafka), so set it yourself in Python.
 
 ```
   Producer tags each record: producer id = 7, sequence no. = 42
